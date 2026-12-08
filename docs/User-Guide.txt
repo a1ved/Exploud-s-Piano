@@ -1,0 +1,126 @@
+PREVIEW 4 QUICK START
+Hardware tone: Songs > Connected MIDI piano > Piano instrument. Pick a preset; change Casio model in Sound Studio if needed. Follow MIDI file instruments preserves file program changes.
+Discord: Songs > Laptop / Discord audio > instrument > Play, then Open Live Performance. The backing track and your physical MIDI input share Exploud's Piano laptop audio output. Scroll to MIDI Backing Track to pause, stop or change relative volume. Select a separate live tone. The Windows sample bank status is shown in Live Performance; fallback means the legacy synth is active for missing samples.
+
+VERSION 5.5 - APPEARANCE
+F11 / footer Fullscreen: toggle fullscreen. Escape exits fullscreen.
+Appearance / Ctrl+, : theme, accent palette, button shape, navigation, startup fullscreen.
+Ctrl+1 through Ctrl+6 or footer mode picker: switch modes.
+Apply / Save persists settings; Reset defaults then Apply / Save restores defaults.
+
+EXPLOUD'S PIANO 1.0.0 | Windows 10/11
+================================
+A virtual sustain pedal and MIDI song studio for a USB-connected piano.
+
+QUICK START
+1. Close previous Exploud's Piano versions and other MIDI applications.
+2. Connect and power on the piano. Launch Explouds-Piano.exe.
+   Use the color-coded left menu to switch modes. Scroll within a mode
+   for more controls; the status strip displays the latest MIDI message.
+3. On Sustain / Devices, select CASIO USB-MIDI output and input if not
+   automatically selected, and click Connect. Test note plays middle C.
+4. Open Songs / Composer. Click Import MIDI, choose the included
+   Example - Parsec Progression.mid, select it, and click Play.
+   The sound comes from the selected MIDI device, not from the application.
+   If no sound, confirm the output isn't Microsoft GS Wavetable Synth.
+
+SUSTAIN / DEVICES
+* The sustain button sends CC64; strength is 0-127. Not every piano responds
+  proportionally: many interpret 0-63 as off and 64-127 as on.
+* Spacebar toggles sustain or holds it like a pedal on the Sustain tab.
+* If direct sustain doesn't affect your keys, enable Loopback and turn
+  Local Control OFF using your piano's manual. If you hear doubled notes,
+  Local Control is probably still ON. Restore Local Control ON when done.
+* Extra note hold (0-10 seconds) delays note-off in Loopback. The underlying
+  piano tone still fades naturally, regardless of the setting.
+* Release / panic stops songs, notes and sustain across all MIDI channels.
+
+SONGS / COMPOSER
+* Import one or several .mid / .midi files. The app copies them to a local
+  library in %LOCALAPPDATA%\ParsecPiano\Songs. Imported originals are untouched.
+* Select a song and Play (or double-click). Stop / silence releases all notes.
+* Speed 25-200%; transpose +/-24 semitones. Change these before playback.
+* Repeat loops the song; Selected sound uses the Sound styles tab tone on
+  melodic MIDI channels and skips channel 10 percussion, program changes
+  and bank selection from the song. Uncheck for original MIDI instruments.
+  Actual sounds depend on your piano's supported MIDI programs. The app
+  may change the external MIDI channel tones during playback.
+* Playback honors tempo changes and MIDI CC64 from the file. Manual pedal
+  settings and live loopback are temporarily paused to prevent conflicting
+  note-off events. For playing along, use the piano with Local Control ON
+  and loopback OFF; the app does not change Local Control automatically.
+* Export MIDI saves a copy anywhere. Remove deletes the library copy only.
+* MIDI format 0 and 1, PPQN timing, channel voice messages and tempo changes
+  are supported. Format 2, SMPTE, SysEx, audio files (MP3/WAV), and sheet
+  music PDFs are not supported. Files over 16 MB / 4 hours are rejected.
+
+SOUND STYLES
+* Select your model (PX-130, PX-730, or unknown) and choose a sound. The
+  two documented models swap the Modern and Variation grand piano banks.
+  With unknown model, the grand piano bank 0 and 2 presets are not named.
+* Choose from 16 built-in tone addresses or enter a custom MIDI bank MSB
+  and zero-based program (0-127). Bank LSB is sent as zero.
+* Preview sound plays middle C through your selected MIDI output. It changes
+  that external MIDI channel tone; no computer audio synthesis is included.
+* Apply to live MIDI sets the selected tone on all 16 external channels.
+  Enable Loopback and turn Local Control OFF on the piano to hear it when
+  you play physical keys. Direct local key tones may not change over MIDI.
+  Turn Local Control ON again when finished. Tone changes release active
+  notes; if the virtual sustain was on, it is re-enabled afterward.
+* Optional reverb/chorus sends are CC91 and CC93, not new sampled sounds.
+  Some piano models ignore these values or implement them differently.
+* Songs / Composer: enable Selected sound to use the same sound throughout
+  playback; otherwise original song instrument messages pass through.
+* Sound profiles are documented in Casio manuals: PX130E1A_web.pdf (A-1)
+  and PX730E1A_web.pdf (A-1). Other models may map tones differently.
+
+WRITE YOUR OWN SONG
+* Enter a name, tempo (30-300 BPM), and notes in the composer. Save to library.
+* Each whitespace-separated token is NOTE:BEATS. Use middle C = C4.
+  C4:1 E4:1 G4:1 C5:2
+* + joins notes into a chord. R indicates a rest. Fractions use decimal dots.
+  C4+E4+G4:2 R:0.5 F#4:0.5 Bb3:1
+* Notes/chords are played sequentially, with a fixed velocity of 80.
+  A duration of 1 is one beat, 0.5 is half a beat, 2 is two beats.
+* Save creates a standard MIDI file; select it and click Play. The composer
+  contains a short original example progression you can replace.
+
+TECHNICAL NOTES
+Built from Casio Sustain v2 using WinMM and Windows PowerShell / .NET Framework
+WinForms. No external library, administrator access, or network required.
+The launch script compiles the included C# source locally and uses a process-
+only PowerShell execution policy setting for its unsigned local script. It
+does not change the system policy. Do not bypass organizational restrictions.
+Run-Self-Test.cmd compiles the source and tests tone mappings, MIDI command packing, composition, MIDI import,
+format-1 tempo mapping and invalid-note handling without a piano.
+The included example MIDI was independently checked with a MIDI library.
+The C# application and Windows hardware connection have not been executed in
+this Linux build environment. If the launcher reports an error, copy the
+message for troubleshooting. If notes get stuck after an unplug, reconnect
+and press Release / panic, or power-cycle the piano normally.
+
+
+VERSION 5 ADDENDUM
+Use Audio to MIDI for optional local MuScriptor integration. Follow README setup (uv, model license, Hugging Face login), then choose audio and transcribe. Small model on CPU recommended. The generated MIDI is validated and copied into your library. See README for license and limitations.
+Use the new playback controls under the song progress bar. Configure the channel mixer, skip drums, A-B loop, velocity and song sustain before playback. Seek and pause restore channel settings but do not retrigger previously sounding notes.
+
+PIANO ROLL (5.1)
+Select a song in Songs / Composer and open Piano roll.
+Use the bottom scrollbar for time and the right scrollbar for pitch.
+Click the timeline or a note to seek; hover a note for timing and velocity.
+Ctrl+wheel zooms, Shift+wheel scrolls in time, wheel scrolls pitch.
+Fit song shows the full duration, Go to playhead returns to the playback position.
+Follow playback auto-scrolls as needed. Manual horizontal scrolling disables follow.
+Channel filter changes only the view; the Songs mixer controls audible channels.
+Gray notes are muted. Blocks show key-hold duration, not sustain decay.
+The player still does not retrigger notes beginning before a seek point.
+
+
+5.2 LIVE PERFORMANCE
+Connect the MIDI input and output, open Live performance, then Start laptop audio. Test audio checks Windows playback independently of the piano. Play your keys; the app receives MIDI, lights its virtual keyboard and synthesizes sound. Virtual sustain is separate from the hardware sustain setting. Leave loopback off and lower the physical piano speaker volume if desired. Share the app window with audio in Discord desktop. Software sounds are not Casio samples. Imported songs still use external MIDI.
+
+LIVE SUSTAIN (1.0 preview 2)
+Choose Sustain decay: Short, Natural (default), or Long. Virtual sustain still allows notes to fade naturally. Turning the pedal off damps released notes. Changes affect laptop audio only.
+
+SOFTWARE INSTRUMENTS (Preview 3)
+Live Performance: select a sound in Software sound. Songs: choose Laptop / Discord audio and select a sound or Follow MIDI instruments. Playback uses the Windows default output. For physical MIDI output, use the Sound styles tab as before. Laptop playback skips drums and approximates General MIDI instruments.

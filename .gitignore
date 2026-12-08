@@ -1,0 +1,23 @@
+# Generated outputs
+/dist/
+/build/
+/bin/
+/obj/
+*.exe
+*.dll
+*.pdb
+*.zip
+# Local IDE and OS state
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+# Personal songs and recordings (only the original example is tracked)
+*.mid
+*.midi
+*.mp3
+*.aac
+*.wav
+!examples/Explouds-Progression.mid

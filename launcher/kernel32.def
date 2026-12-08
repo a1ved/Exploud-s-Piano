@@ -1,0 +1,16 @@
+LIBRARY KERNEL32.dll
+EXPORTS
+ GetTempPathW
+ GetTempFileNameW
+ DeleteFileW
+ CreateDirectoryW
+ RemoveDirectoryW
+ CreateFileW
+ WriteFile
+ CloseHandle
+ GetWindowsDirectoryW
+ GetFileAttributesW
+ CreateProcessW
+ WaitForSingleObject
+ GetExitCodeProcess
+ ExitProcess
